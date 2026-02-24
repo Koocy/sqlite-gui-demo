@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "winforms-client", "winforms-client\winforms-client.csproj", "{A55BA264-6D3F-4917-8975-4A13D474552D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sqlite-server", "sqlite-server\sqlite-server.csproj", "{12B77282-DD39-4B65-B40A-FA73F846F143}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Debug|x86.ActiveCfg = Debug|x86
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Debug|x86.Build.0 = Debug|x86
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Release|x86.ActiveCfg = Release|x86
+		{A55BA264-6D3F-4917-8975-4A13D474552D}.Release|x86.Build.0 = Release|x86
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Debug|x86.ActiveCfg = Debug|x86
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Debug|x86.Build.0 = Debug|x86
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Release|x86.ActiveCfg = Release|x86
+		{12B77282-DD39-4B65-B40A-FA73F846F143}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
