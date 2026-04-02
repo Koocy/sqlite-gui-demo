@@ -94,7 +94,7 @@ namespace sqlite_server.Data
                 {
                     baglanti.Open();
 
-                    using (SQLiteCommand komut = new SQLiteCommand("SELECT isim, yas, ID FROM Kisiler WHERE isim LIKE '@s%'", baglanti))
+                    using (SQLiteCommand komut = new SQLiteCommand("SELECT isim, yas, ID FROM Kisiler WHERE isim LIKE @s || '%'", baglanti))
                     {
                         komut.Parameters.AddWithValue("@s", s);
 
@@ -171,6 +171,37 @@ namespace sqlite_server.Data
                     }
 
                     return users;
+                }
+            }
+
+            catch
+            {
+                throw;
+            }
+        }
+
+        public static bool Delete(long id)
+        {
+            try
+            {
+                using (SQLiteConnection baglanti = new SQLiteConnection(connectionString))
+                {
+                    baglanti.Open();
+
+                    try
+                    {
+                        using (SQLiteCommand komut = new SQLiteCommand("DELETE FROM Kisiler WHERE ID=@id", baglanti))
+                        {
+                            komut.Parameters.AddWithValue("@id", id);
+                            komut.ExecuteNonQuery();
+
+                            return true;
+                        }
+                    }
+                    catch
+                    {
+                        throw;
+                    }
                 }
             }
 

@@ -109,5 +109,24 @@ namespace winforms_client
                 throw;
             }
         }
+
+        public static async Task Delete(long id)
+        {
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    string tempUrl = url + "del/" + id.ToString();
+
+                    HttpResponseMessage response = await client.GetAsync(tempUrl);
+
+                    response.EnsureSuccessStatusCode(); // This will throw if 4xx/5xx
+                }
+            }
+            catch
+            {
+                throw;
+            }
+        }
     }
 }

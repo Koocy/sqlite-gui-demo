@@ -67,6 +67,20 @@ namespace sqlite_server.Controllers
             }
         }
 
+        [HttpGet]
+        [Route("del/{ID:int}")]
+        public IHttpActionResult Delete(long id)
+        {
+            try
+            {
+                return Ok(DataRepo.Delete(id));
+            }
+            catch (Exception e)
+            {
+                return InternalServerError(e);
+            }
+        }
+
         // POST 
         [HttpPost]
         [Route("add")]

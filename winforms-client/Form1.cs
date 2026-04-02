@@ -32,6 +32,11 @@ namespace winforms_client
         static TextBox txtbox_AdAra;
         static Button btn_AdAra;
 
+        static GroupBox groupBox5;
+        static Label lbl_Sil;
+        static Button btn_Sil;
+        static NumericUpDown nup_Sil;
+
         static Color groupBoxColor = Color.White, buttonColor = Color.LightGray;
 
         void InitializeComponent()
@@ -152,6 +157,33 @@ namespace winforms_client
             btn_AdAra.Click += SearchByName;
 
             groupBox4.ClientSize = new Size(groupBox4.ClientSize.Width, groupBox4.ClientSize.Height - (groupBox4.ClientSize.Height - (btn_AdAra.Bottom + 5)));
+
+            groupBox5 = new GroupBox();
+            lbl_Sil = new Label();
+            nup_Sil = new NumericUpDown();
+            btn_Sil = new Button();
+
+            this.Controls.Add(groupBox5);
+            groupBox5.Location = new Point(groupBox4.Left, groupBox4.Bottom + 5);
+            groupBox5.Size = groupBox3.Size;
+            groupBox5.Controls.Add(lbl_Sil);
+            groupBox5.Controls.Add(nup_Sil);
+            groupBox5.Controls.Add(btn_Sil);
+
+            lbl_Sil.Text = "ID:";
+            lbl_Sil.Location = new Point(5, 5);
+
+            nup_Sil.Location = new Point(nup_ID.Left, 5);
+            nup_Sil.Size = nup_ID.Size;
+            nup_Sil.KeyDown += nup_Sil_KeyDown;
+
+            btn_Sil.Text = "Kullanıcı Sil";
+            btn_Sil.Size = btn_ID.Size;
+            btn_Sil.Location = new Point(btn_ID.Left, nup_Sil.Bottom + 5);
+            btn_Sil.Click += Delete;
+
+            groupBox5.ClientSize = new Size(groupBox5.ClientSize.Width, groupBox5.ClientSize.Height - (groupBox5.ClientSize.Height - (btn_Sil.Bottom + 5)));
+
 
             foreach (GroupBox gb in this.Controls)
             {
@@ -348,6 +380,8 @@ namespace winforms_client
                 MessageBox.Show(ex.Message);
             }
 
+            nup_ID.Value = 0;
+
             btn.Text = btnText;
         }
 
@@ -382,10 +416,38 @@ namespace winforms_client
                 }
             }
 
+            txtbox_AdAra.Text = "";
+
+            btn.Text = btnText;
+        }
+
+        private async void Delete(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            string btnText = btn.Text;
+            btn.Text = "Yükleniyor...";
+
+            try
+            {
+                await DataWorker.Delete((long)nup_Sil.Value);
+                GetUsers(btn_Sirala, e);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+            nup_Sil.Value = 0;
+
             btn.Text = btnText;
         }
 
         private void txtbox_Isim_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter) AddUser(btn_Ekle, e);
+        }
+
+        private void nup_Yas_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter) AddUser(btn_Ekle, e);
         }
@@ -395,14 +457,14 @@ namespace winforms_client
             if (e.KeyCode == Keys.Enter) SearchByName(btn_AdAra, e);
         }
 
-        private void nup_Yas_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter) AddUser(btn_Ekle, e);
-        }
-
         private void nup_ID_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter) LookupID(btn_Ekle, e);
+            if (e.KeyCode == Keys.Enter) LookupID(btn_ID, e);
+        }
+
+        private void nup_Sil_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter) Delete(btn_Sil, e);
         }
     }
 }
