@@ -1,1 +1,1 @@
-<img width="518" height="530" alt="resim" src="https://github.com/user-attachments/assets/d41c8b72-1db0-454d-b2f3-045f88765179" />
+<img width="519" height="533" alt="resim" src="https://github.com/user-attachments/assets/5ec936d8-7d0c-44c5-a00b-9308561c07e1" />
